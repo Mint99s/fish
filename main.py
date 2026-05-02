@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # 细胞吞噬进化游戏 - 主入口文件
 import pygame
 import sys

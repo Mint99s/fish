@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # 玩家细胞类
 import pygame
 import math

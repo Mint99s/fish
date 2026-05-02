@@ -49,21 +49,38 @@ class Particle:
         life_ratio = self.lifetime / self.max_lifetime
         return int(255 * life_ratio)
         
+    def _get_rgba_color(self, alpha):
+        """获取有效的RGBA颜色"""
+        # 确保self.color是RGB元组
+        if isinstance(self.color, (tuple, list)):
+            if len(self.color) >= 3:
+                r = int(max(0, min(255, self.color[0])))
+                g = int(max(0, min(255, self.color[1])))
+                b = int(max(0, min(255, self.color[2])))
+                a = int(max(0, min(255, alpha)))
+                return (r, g, b, a)
+        # 默认颜色
+        return (255, 255, 255, 255)
+        
     def draw(self, screen):
         """绘制粒子"""
         alpha = self.get_alpha()
+        rgba_color = self._get_rgba_color(alpha)
         
         # 创建临时表面来实现透明度
-        temp_surface = pygame.Surface((self.size * 4, self.size * 4), pygame.SRCALPHA)
+        surface_size = max(4, self.size * 4)
+        temp_surface = pygame.Surface((surface_size, surface_size), pygame.SRCALPHA)
         temp_rect = temp_surface.get_rect(center=(int(self.x), int(self.y)))
+        
+        center_pos = (surface_size // 2, surface_size // 2)
         
         # 根据类型绘制不同形状
         if self.particle_type == "circle":
             pygame.draw.circle(
                 temp_surface,
-                (*self.color, alpha),
-                (self.size * 2, self.size * 2),
-                self.size
+                rgba_color,
+                center_pos,
+                max(1, int(self.size))
             )
         elif self.particle_type == "star":
             # 简单的星形
@@ -73,26 +90,28 @@ class Particle:
                 outer_angle = (i * 72 - 90) * math.pi / 180 + self.rotation
                 outer_radius = self.size
                 points.append((
-                    self.size * 2 + math.cos(outer_angle) * outer_radius,
-                    self.size * 2 + math.sin(outer_angle) * outer_radius
+                    center_pos[0] + math.cos(outer_angle) * outer_radius,
+                    center_pos[1] + math.sin(outer_angle) * outer_radius
                 ))
                 # 内角
                 inner_angle = ((i * 72) + 36 - 90) * math.pi / 180 + self.rotation
                 inner_radius = self.size * 0.4
                 points.append((
-                    self.size * 2 + math.cos(inner_angle) * inner_radius,
-                    self.size * 2 + math.sin(inner_angle) * inner_radius
+                    center_pos[0] + math.cos(inner_angle) * inner_radius,
+                    center_pos[1] + math.sin(inner_angle) * inner_radius
                 ))
-            pygame.draw.polygon(temp_surface, (*self.color, alpha), points)
+            # 确保至少3个点
+            if len(points) >= 3:
+                pygame.draw.polygon(temp_surface, rgba_color, points)
         elif self.particle_type == "line":
             # 线条粒子
             line_length = self.size * 3
-            end_x = self.size * 2 + math.cos(self.rotation) * line_length
-            end_y = self.size * 2 + math.sin(self.rotation) * line_length
+            end_x = center_pos[0] + math.cos(self.rotation) * line_length
+            end_y = center_pos[1] + math.sin(self.rotation) * line_length
             pygame.draw.line(
                 temp_surface,
-                (*self.color, alpha),
-                (self.size * 2, self.size * 2),
+                rgba_color,
+                center_pos,
                 (end_x, end_y),
                 max(1, int(self.size / 2))
             )

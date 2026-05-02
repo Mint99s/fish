@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # 敌人系统
 import pygame
 import math

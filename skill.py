@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # 技能系统
 from config import *
 
