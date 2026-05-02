@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "score": 1000,
+      "wave": 5,
+      "survival_time": 180,
+      "date": "2026-01-01 12:00:00"
+    },
+    {
+      "score": 800,
+      "wave": 4,
+      "survival_time": 150,
+      "date": "2026-01-02 12:00:00"
+    },
+    {
+      "score": 600,
+      "wave": 3,
+      "survival_time": 120,
+      "date": "2026-01-03 12:00:00"
+    },
+    {
+      "score": 400,
+      "wave": 2,
+      "survival_time": 90,
+      "date": "2026-01-04 12:00:00"
+    },
+    {
+      "score": 200,
+      "wave": 1,
+      "survival_time": 60,
+      "date": "2026-01-05 12:00:00"
+    },
+    {
+      "score": 0,
+      "wave": 1,
+      "survival_time": 0,
+      "date": "2026-05-02 23:09:43"
+    }
+  ]
+}
